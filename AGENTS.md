@@ -1,9 +1,6 @@
 # Hermes Microsoft 365 native plugin
 
-Approved source plan: `2026-10-21_104433-native-hermes-m365.md`, kept outside this repository. Read it in full before implementation. This standalone repository is the only implementation target. Azure application display name: Declan Hermes 365.
-
-## Current authority
-Declan approved building and testing as much as possible WITHOUT OAuth. Do not sign in, launch a login browser, mint tokens, register an Entra app, call Microsoft tenant APIs, inspect credentials, or install/enable into his live Hermes profile. Package downloads and public documentation reads are allowed. All workload tests use synthetic fixtures and blocked sockets. Never misrepresent mock results as Microsoft acceptance. Local isolated build/test environments are approved. Do not push. Leave commits to the parent agent.
+This standalone repository is the only implementation target. Azure application display name: Declan Hermes 365.
 
 ## Boundaries
 - Mail reads and drafts only; no email-send scopes or endpoints.
@@ -16,4 +13,4 @@ Declan approved building and testing as much as possible WITHOUT OAuth. Do not s
 - Native import and registration must not touch network, credentials or disk.
 
 ## Development
-Use TDD, targeted changes and honest evidence. Dependencies in this repository's uv environment only; never mutate Hermes's runtime. New files via write_file, edits via patch. Ruff, strict mypy, pytest with sockets disabled, build/wheel checks and real Hermes doctor/validation in an isolated environment. Inspect the installed public Hermes plugin API before relying on it. Keep operational findings in ops/ rather than assistant memory.
+Use TDD, targeted changes and honest evidence. All workload tests use synthetic fixtures and blocked sockets; never present mock results as Microsoft acceptance. Dependencies in this repository's uv environment only; never mutate Hermes's runtime. New files via write_file, edits via patch. Ruff, strict mypy, pytest with sockets disabled, build/wheel checks and real Hermes doctor/validation in an isolated environment. Inspect the installed public Hermes plugin API before relying on it. Keep operational findings in ops/ rather than assistant memory.
