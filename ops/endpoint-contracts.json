@@ -1,0 +1,449 @@
+{
+  "mail.search": {
+    "method": "GET",
+    "path": "/me/messages",
+    "scopes": [
+      "Mail.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/user-list-messages?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "mail.get": {
+    "method": "GET",
+    "path": "/me/messages/{message_id}",
+    "scopes": [
+      "Mail.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/message-get?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "mail.attachments": {
+    "method": "GET",
+    "path": "/me/messages/{message_id}/attachments",
+    "scopes": [
+      "Mail.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/message-list-attachments?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "mail.download_attachment": {
+    "method": "GET",
+    "path": "/me/messages/{message_id}/attachments/{attachment_id} + /$value",
+    "scopes": [
+      "Mail.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/attachment-get?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "mail.create_draft": {
+    "method": "POST",
+    "path": "/me/messages",
+    "scopes": [
+      "Mail.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/user-post-messages?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "mail.reply_draft": {
+    "method": "POST",
+    "path": "/me/messages/{message_id}/createReply or createReplyAll",
+    "scopes": [
+      "Mail.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/message-createreply?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "mail.update_draft": {
+    "method": "PATCH",
+    "path": "/me/messages/{message_id}",
+    "scopes": [
+      "Mail.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/message-update?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "mail.attach_file": {
+    "method": "POST",
+    "path": "/me/messages/{message_id}/attachments",
+    "scopes": [
+      "Mail.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/message-post-attachments?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "calendar.calendars": {
+    "method": "GET",
+    "path": "/me/calendars",
+    "scopes": [
+      "Calendars.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/user-list-calendars?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "calendar.view": {
+    "method": "GET",
+    "path": "/me/calendars/{calendar_id}/calendarView",
+    "scopes": [
+      "Calendars.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/calendar-list-calendarview?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "calendar.get": {
+    "method": "GET",
+    "path": "/me/calendars/{calendar_id}/events/{event_id}",
+    "scopes": [
+      "Calendars.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/event-get?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "calendar.availability": {
+    "method": "POST (read-only)",
+    "path": "/me/calendar/getSchedule",
+    "scopes": [
+      "Calendars.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/calendar-getschedule?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "calendar.create": {
+    "method": "POST",
+    "path": "/me/calendars/{calendar_id}/events",
+    "scopes": [
+      "Calendars.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/calendar-post-events?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "calendar.update": {
+    "method": "PATCH",
+    "path": "/me/calendars/{calendar_id}/events/{event_id}",
+    "scopes": [
+      "Calendars.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/event-update?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "calendar.cancel": {
+    "method": "POST",
+    "path": "/me/events/{event_id}/cancel",
+    "scopes": [
+      "Calendars.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/event-cancel?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "sharepoint.sites": {
+    "method": "GET",
+    "path": "/sites?search={query}",
+    "scopes": [
+      "Sites.Read.All",
+      "Files.Read.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/site-search?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "sharepoint.drives": {
+    "method": "GET",
+    "path": "/sites/{site_id}/drives",
+    "scopes": [
+      "Sites.Read.All",
+      "Files.Read.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/drive-list?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "sharepoint.children": {
+    "method": "GET",
+    "path": "/drives/{drive_id}/items/{folder_id}/children",
+    "scopes": [
+      "Sites.Read.All",
+      "Files.Read.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/driveitem-list-children?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "sharepoint.search": {
+    "method": "POST (read-only)",
+    "path": "/search/query [driveItem]",
+    "scopes": [
+      "Sites.Read.All",
+      "Files.Read.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/search-query?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "sharepoint.get": {
+    "method": "GET",
+    "path": "/drives/{drive_id}/items/{item_id}",
+    "scopes": [
+      "Sites.Read.All",
+      "Files.Read.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/driveitem-get?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "sharepoint.download": {
+    "method": "GET",
+    "path": "/drives/{drive_id}/items/{item_id}/content",
+    "scopes": [
+      "Sites.Read.All",
+      "Files.Read.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/driveitem-get-content?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "sharepoint.upload_new": {
+    "method": "POST then PUT",
+    "path": "/drives/{drive_id}/items/{parent_id}:/{filename}:/createUploadSession; returned capability URL",
+    "scopes": [
+      "Sites.Selected (separate site write grant; endpoint support UNVERIFIED)"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/driveitem-createuploadsession?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "teams.teams": {
+    "method": "GET",
+    "path": "/me/joinedTeams",
+    "scopes": [
+      "Chat.Read",
+      "ChannelMessage.Read.All",
+      "Team.ReadBasic.All",
+      "Channel.ReadBasic.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/user-list-joinedteams?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "teams.channels": {
+    "method": "GET",
+    "path": "/teams/{team_id}/channels",
+    "scopes": [
+      "Chat.Read",
+      "ChannelMessage.Read.All",
+      "Team.ReadBasic.All",
+      "Channel.ReadBasic.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/channel-list?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "teams.chats": {
+    "method": "GET",
+    "path": "/me/chats",
+    "scopes": [
+      "Chat.Read",
+      "ChannelMessage.Read.All",
+      "Team.ReadBasic.All",
+      "Channel.ReadBasic.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/chat-list?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "teams.messages": {
+    "method": "GET",
+    "path": "/chats/{chat_id}/messages OR /teams/{team_id}/channels/{channel_id}/messages",
+    "scopes": [
+      "Chat.Read",
+      "ChannelMessage.Read.All",
+      "Team.ReadBasic.All",
+      "Channel.ReadBasic.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/chat-list-messages?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "teams.replies": {
+    "method": "GET",
+    "path": "/teams/{team_id}/channels/{channel_id}/messages/{message_id}/replies",
+    "scopes": [
+      "Chat.Read",
+      "ChannelMessage.Read.All",
+      "Team.ReadBasic.All",
+      "Channel.ReadBasic.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/chatmessage-list-replies?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "teams.get": {
+    "method": "GET",
+    "path": "corresponding chat or channel message path/{message_id}",
+    "scopes": [
+      "Chat.Read",
+      "ChannelMessage.Read.All",
+      "Team.ReadBasic.All",
+      "Channel.ReadBasic.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/chatmessage-get?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "teams.search": {
+    "method": "POST (read-only)",
+    "path": "/search/query [chatMessage]",
+    "scopes": [
+      "Chat.Read",
+      "ChannelMessage.Read.All",
+      "Team.ReadBasic.All",
+      "Channel.ReadBasic.All"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/search-query?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "todo.lists": {
+    "method": "GET",
+    "path": "/me/todo/lists",
+    "scopes": [
+      "Tasks.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/todo-list-lists?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "todo.tasks": {
+    "method": "GET",
+    "path": "/me/todo/lists/{list_id}/tasks",
+    "scopes": [
+      "Tasks.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/todotasklist-list-tasks?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "todo.get": {
+    "method": "GET",
+    "path": "/me/todo/lists/{list_id}/tasks/{task_id}",
+    "scopes": [
+      "Tasks.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/todotask-get?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "todo.search": {
+    "method": "GET (local bounded filter)",
+    "path": "/me/todo/lists/{list_id}/tasks",
+    "scopes": [
+      "Tasks.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/todotasklist-list-tasks?view=graph-rest-1.0",
+    "conditional_write": "not applicable or conflictBehavior=fail for new upload",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "todo.create": {
+    "method": "POST",
+    "path": "/me/todo/lists/{list_id}/tasks",
+    "scopes": [
+      "Tasks.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/todotasklist-post-tasks?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  },
+  "todo.update": {
+    "method": "PATCH",
+    "path": "/me/todo/lists/{list_id}/tasks/{task_id}",
+    "scopes": [
+      "Tasks.ReadWrite"
+    ],
+    "source": "https://learn.microsoft.com/en-us/graph/api/todotask-update?view=graph-rest-1.0",
+    "conditional_write": "not established; best-effort pre/post approval revision reads only",
+    "verification": "synthetic socket-blocked runtime tests; no Microsoft tenant proof",
+    "parameters": "Strict action/operation schema in ops/tool-schemas.json",
+    "response": "Source-preserving Graph object/list; body sanitized; binary artifact with SHA-256; write outcomes only after exact readback"
+  }
+}

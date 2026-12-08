@@ -1,0 +1,472 @@
+{
+  "calendar.availability": {
+    "documented_routes": [
+      "POST /me/calendar/getSchedule",
+      "POST /users/{id|userPrincipalName}/calendar/getSchedule"
+    ],
+    "sha256": "9b6ec6652f9938ba0fa6b8d6e1107ee170fbd1672e56fa87e054d5962ecf91e6",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/calendar-getschedule.md"
+  },
+  "calendar.calendars": {
+    "documented_routes": [
+      "GET /me/calendars",
+      "GET /users/{id | userPrincipalName}/calendars",
+      "GET /me/calendarGroups/{calendar_group_id}/calendars",
+      "GET /users/{id | userPrincipalName}/calendarGroups/{calendar_group_id}/calendars"
+    ],
+    "sha256": "3e84bc895118924a9e9dddb69381c1cd3626fc472b1b43c254a8f7a620b77c23",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/user-list-calendars.md"
+  },
+  "calendar.cancel": {
+    "documented_routes": [
+      "POST /me/events/{id}/cancel",
+      "POST /users/{id | userPrincipalName}/events/{id}/cancel",
+      "POST /groups/{id}/events/{id}/cancel",
+      "POST /me/calendar/events/{id}/cancel",
+      "POST /users/{id | userPrincipalName}/calendar/events/{id}/cancel",
+      "POST /groups/{id}/calendar/events/{id}/cancel",
+      "POST /me/calendars/{id}/events/{id}/cancel",
+      "POST /users/{id | userPrincipalName}/calendars/{id}/events/{id}/cancel",
+      "POST /me/calendarGroups/{id}/calendars/{id}/events/{id}/cancel",
+      "POST /users/{id | userPrincipalName}/calendarGroups/{id}/calendars/{id}/events/{id}/cancel"
+    ],
+    "sha256": "f20c67de5dd6e3b6a83890b5e0fee546015c559ea6ac52c9e7a18be2bcbf5e57",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/event-cancel.md"
+  },
+  "calendar.create": {
+    "documented_routes": [
+      "POST /me/calendar/events",
+      "POST /users/{id | userPrincipalName}/calendar/events",
+      "POST /groups/{id}/calendar/events",
+      "POST /me/calendars/{id}/events",
+      "POST /users/{id | userPrincipalName}/calendars/{id}/events",
+      "POST /me/calendarGroups/{id}/calendars/{id}/events",
+      "POST /users/{id | userPrincipalName}/calendarGroups/{id}/calendars/{id}/events"
+    ],
+    "sha256": "bf0535de28eaa2ab746eac9bb0010b9bf2e0faef03c9c42b0aa81c646dbcdacb",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/calendar-post-events.md"
+  },
+  "calendar.get": {
+    "documented_routes": [
+      "GET /me/events/{id}",
+      "GET /users/{id | userPrincipalName}/events/{id}",
+      "GET /groups/{id}/events/{id}",
+      "GET /me/calendar/events/{id}",
+      "GET /users/{id | userPrincipalName}/calendar/events/{id}",
+      "GET /groups/{id}/calendar/events/{id}",
+      "GET /me/calendars/{id}/events/{id}",
+      "GET /users/{id | userPrincipalName}/calendars/{id}/events/{id}",
+      "GET /me/calendarGroups/{id}/calendars/{id}/events/{id}",
+      "GET /users/{id | userPrincipalName}/calendarGroups/{id}/calendars/{id}/events/{id}"
+    ],
+    "sha256": "471e365e425fa384b07319f2b2c2eb396f6f26a549d909e3ceeb6f7d42bcf035",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/event-get.md"
+  },
+  "calendar.update": {
+    "documented_routes": [
+      "PATCH /me/events/{id}",
+      "PATCH /users/{id | userPrincipalName}/events/{id}",
+      "PATCH /groups/{id}/events/{id}",
+      "PATCH /me/calendar/events/{id}",
+      "PATCH /users/{id | userPrincipalName}/calendar/events/{id}",
+      "PATCH /groups/{id}/calendar/events/{id}",
+      "PATCH /me/calendars/{id}/events/{id}",
+      "PATCH /users/{id | userPrincipalName}/calendars/{id}/events/{id}",
+      "PATCH /me/calendarGroups/{id}/calendars/{id}/events/{id}",
+      "PATCH /users/{id | userPrincipalName}/calendarGroups/{id}/calendars/{id}/events/{id}"
+    ],
+    "sha256": "3f240ef934fe50eb722618269d70987105f0140727b3884717a9eda484b70111",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/event-update.md"
+  },
+  "calendar.view": {
+    "documented_routes": [
+      "GET /me/calendar/calendarView?startDateTime={start_datetime}&endDateTime={end_datetime}",
+      "GET /users/{id | userPrincipalName}/calendar/calendarView?startDateTime={start_datetime}&endDateTime={end_datetime}",
+      "GET /me/calendars/{id}/calendarView?startDateTime={start_datetime}&endDateTime={end_datetime}",
+      "GET /users/{id | userPrincipalName}/calendars/{id}/calendarView?startDateTime={start_datetime}&endDateTime={end_datetime}",
+      "GET /me/calendarGroups/{id}/calendars/{id}/calendarView?startDateTime={start_datetime}&endDateTime={end_datetime}",
+      "GET /users/{id | userPrincipalName}/calendarGroups/{id}/calendars/{id}/calendarView?startDateTime={start_datetime}&endDateTime={end_datetime}"
+    ],
+    "sha256": "5a4d3f65ba95104a88a72e180da774861d64ddf85e33ba65bdf186743ce65a2a",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/calendar-list-calendarview.md"
+  },
+  "mail.attach_file": {
+    "documented_routes": [
+      "POST /me/messages/{id}/attachments",
+      "POST /users/{id | userPrincipalName}/messages/{id}/attachments",
+      "POST /me/mailFolders/{id}/messages/{id}/attachments",
+      "POST /users/{id | userPrincipalName}/mailFolders/{id}/messages/{id}/attachments",
+      "POST /me/mailFolders/{id}/childFolders/{id}/.../messages/{id}/attachments/{id}",
+      "POST /users/{id | userPrincipalName}/mailFolders/{id}/childFolders/{id}/messages/{id}/attachments/{id}"
+    ],
+    "sha256": "a13684e9bc8cdff9bdbdeb0e137ca29298b8b4291e76e81a82afc6ba573b160b",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/message-post-attachments.md"
+  },
+  "mail.attachments": {
+    "documented_routes": [
+      "GET /me/messages/{id}/attachments",
+      "GET /users/{id | userPrincipalName}/messages/{id}/attachments",
+      "GET /me/mailFolders/{id}/messages/{id}/attachments",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/messages/{id}/attachments",
+      "GET /me/mailFolders/{id}/childFolders/{id}/.../messages/{id}/attachments/{id}",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/childFolders/{id}/messages/{id}/attachments/{id}"
+    ],
+    "sha256": "ef306db579869eabad9173fa3e9e0e2c46c81921642619331659b837f42c778c",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/message-list-attachments.md"
+  },
+  "mail.create_draft": {
+    "documented_routes": [
+      "POST /me/messages",
+      "POST /users/{id|userPrincipalName}/messages",
+      "POST /me/mailFolders/{id}/messages",
+      "POST /users/{id | userPrincipalName}/mailFolders/{id}/messages"
+    ],
+    "sha256": "57e3f010244cc02b88d9fb376193af25cdc57534e2f37efdde5597d629e677d1",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/user-post-messages.md"
+  },
+  "mail.download_attachment": {
+    "documented_routes": [
+      "GET /me/events/{id}/attachments/{id}",
+      "GET /users/{id | userPrincipalName}/events/{id}/attachments/{id}",
+      "GET /me/events/{id}/attachments/{id}/$value",
+      "GET /users/{id | userPrincipalName}/events/{id}/attachments/{id}/$value",
+      "GET /me/calendars/{id}/events/{id}/attachments/{id}",
+      "GET /users/{id | userPrincipalName}/calendars/{id}/events/{id}/attachments/{id}",
+      "GET /me/calendars/{id}/events/{id}/attachments/{id}/$value",
+      "GET /users/{id | userPrincipalName}/calendars/{id}/events/{id}/attachments/{id}/$value",
+      "GET /groups/{id}/events/{id}/attachments/{id}",
+      "GET /groups/{id}/calendar/events/{id}/attachments/{id}",
+      "GET /me/calendarGroups/{id}/calendars/{id}/events/{id}/attachments/{id}",
+      "GET /users/{id | userPrincipalName}/calendarGroups/{id}/calendars/{id}/events/{id}/attachments/{id}",
+      "GET /me/calendarGroups/{id}/calendars/{id}/events/{id}/attachments/{id}/$value",
+      "GET /users/{id | userPrincipalName}/calendarGroups/{id}/calendars/{id}/events/{id}/attachments/{id}/$value",
+      "GET /me/messages/{id}/attachments/{id}",
+      "GET /users/{id | userPrincipalName}/messages/{id}/attachments/{id}",
+      "GET /me/messages/{id}/attachments/{id}/$value",
+      "GET /users/{id | userPrincipalName}/messages/{id}/attachments/{id}/$value",
+      "GET /me/mailFolders/{id}/messages/{id}/attachments/{id}",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/messages/{id}/attachments/{id}",
+      "GET /me/mailFolders/{id}/messages/{id}/attachments/{id}/$value",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/messages/{id}/attachments/{id}/$value",
+      "GET /me/mailFolders/{id}/childFolders/{id}/.../messages/{id}/attachments/{id}",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/childFolders/{id}/messages/{id}/attachments/{id}",
+      "GET /me/mailFolders/{id}/childFolders/{id}/.../messages/{id}/attachments/{id}/$value",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/childFolders/{id}/messages/{id}/attachments/{id}/$value",
+      "GET /groups/{id}/threads/{id}/posts/{id}/attachments/{id}",
+      "GET /groups/{id}/conversations/{id}/threads/{id}/posts/{id}/attachments/{id}",
+      "GET /groups/{id}/threads/{id}/posts/{id}/attachments/{id}/$value",
+      "GET /groups/{id}/conversations/{id}/threads/{id}/posts/{id}/attachments/{id}/$value"
+    ],
+    "sha256": "7c4c2467ba0f5e6c732208c16eddbdf295d8bf010766a4080c9d5802991c5033",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/attachment-get.md"
+  },
+  "mail.get": {
+    "documented_routes": [
+      "GET /me/messages/{id}",
+      "GET /users/{id | userPrincipalName}/messages/{id}",
+      "GET /me/mailFolders/{id}/messages/{id}",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/messages/{id}",
+      "GET /me/messages/{id}/$value",
+      "GET /users/{id | userPrincipalName}/messages/{id}/$value",
+      "GET /me/mailFolders/{id}/messages/{id}/$value",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/messages/{id}/$value"
+    ],
+    "sha256": "7a43ee0d7254fc357388a46c9a2a11f132a45af4c9b5f6689870e8762dc7264b",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/message-get.md"
+  },
+  "mail.reply_draft": {
+    "documented_routes": [
+      "POST /me/messages/{id}/createReply",
+      "POST /users/{id | userPrincipalName}/messages/{id}/createReply",
+      "POST /me/mailFolders/{id}/messages/{id}/createReply",
+      "POST /users/{id | userPrincipalName}/mailFolders/{id}/messages/{id}/createReply"
+    ],
+    "sha256": "4450a9c555f8a53efe3fba5f31937b18af170924ea83bd83bae8c90fcd9597be",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/message-createreply.md"
+  },
+  "mail.search": {
+    "documented_routes": [
+      "GET /me/messages",
+      "GET /users/{id | userPrincipalName}/messages",
+      "GET /me/mailFolders/{id}/messages",
+      "GET /users/{id | userPrincipalName}/mailFolders/{id}/messages"
+    ],
+    "sha256": "36fb1ce9a5b3f2947a447efaf1a317e94d843c85743c298c31b9ef553088597b",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/user-list-messages.md"
+  },
+  "mail.update_draft": {
+    "documented_routes": [
+      "PATCH /me/messages/{id}",
+      "PATCH /users/{id | userPrincipalName}/messages/{id}",
+      "PATCH /me/mailFolders/{id}/messages/{id}",
+      "PATCH /users/{id | userPrincipalName}/mailFolders/{id}/messages/{id}"
+    ],
+    "sha256": "ff6968d4798f73273ed4bbc13c42a913edd369b5d641aa7b9753702672001c6c",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/message-update.md"
+  },
+  "sharepoint.children": {
+    "documented_routes": [
+      "GET /drives/{drive-id}/items/{item-id}/children",
+      "GET /groups/{group-id}/drive/items/{item-id}/children",
+      "GET /me/drive/items/{item-id}/children",
+      "GET /sites/{site-id}/drive/items/{item-id}/children",
+      "GET /users/{user-id | userPrincipalName}/drive/items/{item-id}/children",
+      "GET /me/drive/root/children",
+      "GET /drives/{drive-id}/items/{item-id}/children"
+    ],
+    "sha256": "6ec70dd8cba74e7b6875f6310417f382961f511da4f7e4ecc0ac8e0140e1813e",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/driveitem-list-children.md"
+  },
+  "sharepoint.download": {
+    "documented_routes": [
+      "GET /drives/{drive-id}/items/{item-id}/content",
+      "GET /groups/{group-id}/drive/items/{item-id}/content",
+      "GET /me/drive/root:/{item-path}:/content",
+      "GET /me/drive/items/{item-id}/content",
+      "GET /shares/{shareIdOrEncodedSharingUrl}/driveItem/content",
+      "GET /sites/{siteId}/drive/items/{item-id}/content",
+      "GET /users/{userId}/drive/items/{item-id}/content",
+      "GET /me/drive/items/{item-id}/content",
+      "GET /drive/items/{item-ID}?select=id,@microsoft.graph.downloadUrl"
+    ],
+    "sha256": "6ab531b32557fd13168ef43d71ca8bf5ed72fa980b59b9fb79aa300022962ac5",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/driveitem-get-content.md"
+  },
+  "sharepoint.drives": {
+    "documented_routes": [
+      "GET /groups/{groupId}/drives",
+      "GET /sites/{siteId}/drives",
+      "GET /users/{userId}/drives",
+      "GET /me/drives",
+      "GET /me/drives"
+    ],
+    "sha256": "28d4db24f04a122959e412256a96f0be597b473e873a325023a924ddedcf6e76",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/drive-list.md"
+  },
+  "sharepoint.get": {
+    "documented_routes": [
+      "GET /drives/{drive-id}/items/{item-id}",
+      "GET /drives/{drive-id}/root:/{item-path}",
+      "GET /groups/{group-id}/drive/items/{item-id}",
+      "GET /groups/{group-id}/drive/root:/{item-path}",
+      "GET /me/drive/items/{item-id}",
+      "GET /me/drive/root:/{item-path}",
+      "GET /sites/{site-id}/drive/items/{item-id}",
+      "GET /sites/{site-id}/drive/root:/{item-path}",
+      "GET /sites/{site-id}/lists/{list-id}/items/{item-id}/driveItem",
+      "GET /users/{user-id | userPrincipalName}/drive/items/{item-id}",
+      "GET /users/{user-id | userPrincipalName}/drive/root:/{item-path}",
+      "GET /me/drive/root"
+    ],
+    "sha256": "170653648da38eba96aeb99b9788cdfea06f8c872cc50464e05f73fc209ee073",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/driveitem-get.md"
+  },
+  "sharepoint.search": {
+    "documented_routes": [
+      "POST /search/query"
+    ],
+    "sha256": "55e7a9a45adcaf5936fd1602fd7fe64edda3168730318b7d0fa0a85e8bc78e0a",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/search-query.md"
+  },
+  "sharepoint.sites": {
+    "documented_routes": [
+      "GET /sites?search={query}"
+    ],
+    "sha256": "ec4294c0498cd807e44e4622c5d3992615fdbb02c58e374903540201da1bb4b3",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/site-search.md"
+  },
+  "sharepoint.upload_new": {
+    "documented_routes": [
+      "POST /drives/{driveId}/items/{parentItemId}:/{fileName}:/createUploadSession",
+      "POST /groups/{groupId}/drive/items/{parentItemId}:/{fileName}:/createUploadSession",
+      "POST /me/drive/items/{parentItemId}:/{fileName}:/createUploadSession",
+      "POST /sites/{siteId}/drive/items/{parentItemId}:/{fileName}:/createUploadSession",
+      "POST /users/{userId}/drive/items/{parentItemId}:/{fileName}:/createUploadSession",
+      "POST /drives/{driveId}/items/{itemId}/createUploadSession",
+      "POST /groups/{groupId}/drive/items/{itemId}/createUploadSession",
+      "POST /me/drive/items/{itemId}/createUploadSession",
+      "POST /sites/{siteId}/drive/items/{itemId}/createUploadSession",
+      "POST /users/{userId}/drive/items/{itemId}/createUploadSession",
+      "POST /me/drive/items/{itemID}:/{item-path}:/createUploadSession"
+    ],
+    "sha256": "ae266b120e850f5f615b61cb85c290d51a4d056cd90b5d9b5407690b221e1611",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/driveitem-createuploadsession.md"
+  },
+  "teams.channels": {
+    "documented_routes": [
+      "GET /teams/{team-id}/channels"
+    ],
+    "sha256": "8bb036273493feb1faaf1730c569204ba0640dd67d63b599ec3243866d220dc7",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/channel-list.md"
+  },
+  "teams.chats": {
+    "documented_routes": [
+      "GET /chats",
+      "GET /me/chats",
+      "GET /users/{user-id | user-principal-name}/chats",
+      "GET /users/{user-id | user-principal-name}/chats"
+    ],
+    "sha256": "05721d4ab0183cedd26ce72a4ccb87e4d34ff16f23f85aa4b725b91c5af892e7",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/chat-list.md"
+  },
+  "teams.get": {
+    "documented_routes": [
+      "GET /teams/{team-id}/channels/{channel-id}/messages/{message-id}",
+      "GET /teams/{team-id}/channels/{channel-id}/messages/{message-id}/replies/{reply-id}",
+      "GET /chats/{chat-id}/messages/{message-id}",
+      "GET /users/{user-id | user-principal-name}/chats/{chat-id}/messages/{message-id}",
+      "GET /me/chats/{chat-id}/messages/{message-id}"
+    ],
+    "sha256": "5664e33d9bd07b70d6ad005d33a8aeec3067ef51a69657595d2dcf201d3cb833",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/chatmessage-get.md"
+  },
+  "teams.messages": {
+    "documented_routes": [
+      "GET /me/chats/{chat-id}/messages",
+      "GET /users/{user-id | user-principal-name}/chats/{chat-id}/messages",
+      "GET /chats/{chat-id}/messages"
+    ],
+    "sha256": "1d395fb450ebebbe0f1e6902a1c149ff35df5d11270e4304de44981f3b47aeed",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/chat-list-messages.md"
+  },
+  "teams.replies": {
+    "documented_routes": [
+      "GET /teams/{team-id}/channels/{channel-id}/messages/{message-id}/replies"
+    ],
+    "sha256": "165bca4e94ba116057d696059ca277d398f9d4e43942558244f34d97202aa714",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/chatmessage-list-replies.md"
+  },
+  "teams.search": {
+    "documented_routes": [
+      "POST /search/query"
+    ],
+    "sha256": "55e7a9a45adcaf5936fd1602fd7fe64edda3168730318b7d0fa0a85e8bc78e0a",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/search-query.md"
+  },
+  "teams.teams": {
+    "documented_routes": [
+      "GET /me/joinedTeams",
+      "GET /users/{id | user-principal-name}/joinedTeams"
+    ],
+    "sha256": "a1276335590841a2388ddb75f432e56d790d11174e2b1060068443c0e2323471",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/user-list-joinedteams.md"
+  },
+  "todo.create": {
+    "documented_routes": [
+      "POST /me/todo/lists/{todoTaskListId}/tasks",
+      "POST /users/{id|userPrincipalName}/todo/lists/{todoTaskListId}/tasks"
+    ],
+    "sha256": "a38dbfcbdec986d896d9fb38b0af5f04e91cb9f8fa9484dcbc1ab95713f48097",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/todotasklist-post-tasks.md"
+  },
+  "todo.get": {
+    "documented_routes": [
+      "GET /me/todo/lists/{todoTaskListId}/tasks/{taskId}",
+      "GET /users/{id|userPrincipalName}/todo/lists/{todoTaskListId}/tasks/{taskId}"
+    ],
+    "sha256": "7b8929bfc704e3156d37cb2de71302c1a281d5606071dff83cfa750671b4aa36",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/todotask-get.md"
+  },
+  "todo.lists": {
+    "documented_routes": [
+      "GET /me/todo/lists",
+      "GET /users/{id|userPrincipalName}/todo/lists"
+    ],
+    "sha256": "47b3f73060ea5a3200214fdd5050044dfca83f7218b6ae29e2ac55089f41b50c",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/todo-list-lists.md"
+  },
+  "todo.search": {
+    "documented_routes": [
+      "GET /me/todo/lists/{todoTaskListId}/tasks",
+      "GET /users/{id|userPrincipalName}/todo/lists/{todoTaskListId}/tasks"
+    ],
+    "sha256": "a0ee42ab5f65acb1a52ad40f46f88f477b6900b5bf9e3a0db92523c8eee5b812",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/todotasklist-list-tasks.md"
+  },
+  "todo.tasks": {
+    "documented_routes": [
+      "GET /me/todo/lists/{todoTaskListId}/tasks",
+      "GET /users/{id|userPrincipalName}/todo/lists/{todoTaskListId}/tasks"
+    ],
+    "sha256": "a0ee42ab5f65acb1a52ad40f46f88f477b6900b5bf9e3a0db92523c8eee5b812",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/todotasklist-list-tasks.md"
+  },
+  "todo.update": {
+    "documented_routes": [
+      "PATCH /me/todo/lists/{todoTaskListId}/tasks/{taskId}",
+      "PATCH /users/{id|userPrincipalName}/todo/lists/{todoTaskListId}/tasks/{taskId}"
+    ],
+    "sha256": "aea667d7229a0073449468a47931c1eb3f07412b2018c3b99349cfca6a4450dd",
+    "status": "public_document_fetched",
+    "tenant_verified": false,
+    "url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/api-reference/v1.0/api/todotask-update.md"
+  }
+}

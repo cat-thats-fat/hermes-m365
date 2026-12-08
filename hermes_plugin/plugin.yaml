@@ -1,0 +1,80 @@
+name: hermes-m365
+version: 0.1.0
+description: Declan Hermes 365 — native delegated M365 reads and individually approved
+  changes; remote writes host-gated off.
+manifest_version: 2
+license: MIT
+provides_tools:
+- hermes_m365_status
+- hermes_m365_mail
+- hermes_m365_calendar
+- hermes_m365_sharepoint
+- hermes_m365_teams
+- hermes_m365_todo
+- hermes_m365_prepare_write
+- hermes_m365_apply_write
+provides_hooks: []
+python_dependencies:
+- hermes-m365==0.1.0
+config_schema:
+  tenant_id:
+    type: str
+    description: tenant id
+  client_id:
+    type: str
+    description: client id
+  expected_user_id:
+    type: str
+    description: expected user id
+  display_timezone:
+    type: str
+    description: display timezone
+    default: America/Vancouver
+  sharepoint_hosts:
+    type: list
+    description: sharepoint hosts
+    default: []
+  upload_destinations:
+    type: list
+    description: upload destinations
+    default: []
+  upload_source_roots:
+    type: list
+    description: upload source roots
+    default: []
+  artifact_root:
+    type: str
+    description: artifact root
+  enabled_services:
+    type: list
+    description: enabled services
+    default:
+    - mail
+    - calendar
+    - sharepoint
+    - teams
+    - todo
+  enable_writes:
+    type: bool
+    description: enable writes
+    default: false
+  mail_writes:
+    type: bool
+    description: mail writes
+    default: false
+  calendar_writes:
+    type: bool
+    description: calendar writes
+    default: false
+  sharepoint_writes:
+    type: bool
+    description: sharepoint writes
+    default: false
+  todo_writes:
+    type: bool
+    description: todo writes
+    default: false
+  max_file_bytes:
+    type: int
+    description: max file bytes
+    default: 26214400

@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "expected_user_id": "22222222-2222-2222-2222-222222222222",
+  "mail_message_id": "SYNTHETIC_MESSAGE",
+  "mail_attachment_id": "SYNTHETIC_ATTACHMENT",
+  "calendar_id": "SYNTHETIC_CALENDAR",
+  "window_start": "2026-10-22T10:00:00-07:00",
+  "window_end": "2026-10-23T10:00:00-07:00",
+  "availability_addresses": ["synthetic@example.invalid"],
+  "site_id": "SYNTHETIC_SITE",
+  "drive_id": "SYNTHETIC_DRIVE",
+  "read_item_id": "SYNTHETIC_FILE",
+  "expected_file_sha256": "REPLACE_WITH_HUMAN_KNOWN_SHA256",
+  "upload_destination_alias": "synthetic-alias",
+  "teams_target": {"kind": "chat", "chat_id": "SYNTHETIC_CHAT"},
+  "teams_message_id": "SYNTHETIC_TEAMS_MESSAGE",
+  "todo_list_id": "SYNTHETIC_PERSONAL_LIST",
+  "todo_task_id": "SYNTHETIC_TASK"
+}

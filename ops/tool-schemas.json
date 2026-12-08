@@ -1,0 +1,1962 @@
+{
+  "hermes_m365_apply_write": {
+    "description": "Apply an immutable proposal_id only after direct human confirmation. Currently host-gated unavailable pending supported Desktop confirmation. Never accepts model-supplied consent.",
+    "name": "hermes_m365_apply_write",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Proposal Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id"
+      ],
+      "title": "Apply",
+      "type": "object"
+    }
+  },
+  "hermes_m365_calendar": {
+    "description": "Own calendar reads, bounded calendarView and read-only availability. Calendar writes can notify attendees and require individual human approval.",
+    "name": "hermes_m365_calendar",
+    "parameters": {
+      "$defs": {
+        "CalendarAvailability": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "availability",
+              "title": "Action",
+              "type": "string"
+            },
+            "addresses": {
+              "items": {
+                "maxLength": 320,
+                "minLength": 3,
+                "type": "string"
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "title": "Addresses",
+              "type": "array"
+            },
+            "end": {
+              "title": "End",
+              "type": "string"
+            },
+            "start": {
+              "title": "Start",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "action",
+            "addresses"
+          ],
+          "title": "CalendarAvailability",
+          "type": "object"
+        },
+        "CalendarCalendars": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "calendars",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "title": "CalendarCalendars",
+          "type": "object"
+        },
+        "CalendarGet": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "get",
+              "title": "Action",
+              "type": "string"
+            },
+            "calendar_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Calendar Id",
+              "type": "string"
+            },
+            "event_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Event Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "calendar_id",
+            "event_id"
+          ],
+          "title": "CalendarGet",
+          "type": "object"
+        },
+        "CalendarView": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "view",
+              "title": "Action",
+              "type": "string"
+            },
+            "calendar_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Calendar Id",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "end": {
+              "title": "End",
+              "type": "string"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "start": {
+              "title": "Start",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "action",
+            "calendar_id"
+          ],
+          "title": "CalendarView",
+          "type": "object"
+        }
+      },
+      "discriminator": {
+        "mapping": {
+          "availability": "#/$defs/CalendarAvailability",
+          "calendars": "#/$defs/CalendarCalendars",
+          "get": "#/$defs/CalendarGet",
+          "view": "#/$defs/CalendarView"
+        },
+        "propertyName": "action"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/CalendarCalendars"
+        },
+        {
+          "$ref": "#/$defs/CalendarView"
+        },
+        {
+          "$ref": "#/$defs/CalendarGet"
+        },
+        {
+          "$ref": "#/$defs/CalendarAvailability"
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hermes_m365_mail": {
+    "description": "Read/search own mailbox and download file attachments. No sending or arbitrary mailbox writes.",
+    "name": "hermes_m365_mail",
+    "parameters": {
+      "$defs": {
+        "MailAttachments": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "attachments",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "message_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Message Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "message_id"
+          ],
+          "title": "MailAttachments",
+          "type": "object"
+        },
+        "MailDownload_Attachment": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "download_attachment",
+              "title": "Action",
+              "type": "string"
+            },
+            "attachment_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Attachment Id",
+              "type": "string"
+            },
+            "message_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Message Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "message_id",
+            "attachment_id"
+          ],
+          "title": "MailDownload_Attachment",
+          "type": "object"
+        },
+        "MailGet": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "get",
+              "title": "Action",
+              "type": "string"
+            },
+            "message_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Message Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "message_id"
+          ],
+          "title": "MailGet",
+          "type": "object"
+        },
+        "MailSearch": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "search",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "query": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "query"
+          ],
+          "title": "MailSearch",
+          "type": "object"
+        }
+      },
+      "discriminator": {
+        "mapping": {
+          "attachments": "#/$defs/MailAttachments",
+          "download_attachment": "#/$defs/MailDownload_Attachment",
+          "get": "#/$defs/MailGet",
+          "search": "#/$defs/MailSearch"
+        },
+        "propertyName": "action"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/MailSearch"
+        },
+        {
+          "$ref": "#/$defs/MailGet"
+        },
+        {
+          "$ref": "#/$defs/MailAttachments"
+        },
+        {
+          "$ref": "#/$defs/MailDownload_Attachment"
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hermes_m365_prepare_write": {
+    "description": "Validate and save an encrypted exact proposal; prerequisite reads only. No remote mutation. Mail drafts only; calendar invitations/updates/cancellation may notify people; new-file uploads to approved aliases only; own task changes. Does not grant approval.",
+    "name": "hermes_m365_prepare_write",
+    "parameters": {
+      "$defs": {
+        "Attach": {
+          "additionalProperties": false,
+          "properties": {
+            "content_type": {
+              "default": "application/octet-stream",
+              "pattern": "^[a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+$",
+              "title": "Content Type",
+              "type": "string"
+            },
+            "filename": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            },
+            "message_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Message Id",
+              "type": "string"
+            },
+            "operation": {
+              "const": "mail.attach_file",
+              "title": "Operation",
+              "type": "string"
+            },
+            "source_path": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Source Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "message_id",
+            "source_path",
+            "filename"
+          ],
+          "title": "Attach",
+          "type": "object"
+        },
+        "CalendarCancel": {
+          "additionalProperties": false,
+          "properties": {
+            "calendar_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Calendar Id",
+              "type": "string"
+            },
+            "comment": {
+              "maxLength": 5000,
+              "title": "Comment",
+              "type": "string"
+            },
+            "event_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Event Id",
+              "type": "string"
+            },
+            "operation": {
+              "const": "calendar.cancel",
+              "title": "Operation",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "calendar_id",
+            "event_id",
+            "comment"
+          ],
+          "title": "CalendarCancel",
+          "type": "object"
+        },
+        "CalendarCreate": {
+          "additionalProperties": false,
+          "properties": {
+            "attendees": {
+              "default": [],
+              "items": {
+                "maxLength": 320,
+                "minLength": 3,
+                "type": "string"
+              },
+              "maxItems": 100,
+              "title": "Attendees",
+              "type": "array"
+            },
+            "body_text": {
+              "default": "",
+              "maxLength": 100000,
+              "title": "Body Text",
+              "type": "string"
+            },
+            "calendar_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Calendar Id",
+              "type": "string"
+            },
+            "display_timezone": {
+              "default": "America/Vancouver",
+              "title": "Display Timezone",
+              "type": "string"
+            },
+            "end": {
+              "title": "End",
+              "type": "string"
+            },
+            "location": {
+              "default": "",
+              "maxLength": 1000,
+              "title": "Location",
+              "type": "string"
+            },
+            "online_meeting": {
+              "default": false,
+              "title": "Online Meeting",
+              "type": "boolean"
+            },
+            "operation": {
+              "const": "calendar.create",
+              "title": "Operation",
+              "type": "string"
+            },
+            "reminder_minutes": {
+              "default": 15,
+              "maximum": 40320,
+              "minimum": 0,
+              "title": "Reminder Minutes",
+              "type": "integer"
+            },
+            "start": {
+              "title": "Start",
+              "type": "string"
+            },
+            "subject": {
+              "maxLength": 998,
+              "minLength": 1,
+              "title": "Subject",
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "operation",
+            "calendar_id",
+            "subject"
+          ],
+          "title": "CalendarCreate",
+          "type": "object"
+        },
+        "CalendarUpdate": {
+          "additionalProperties": false,
+          "properties": {
+            "attendees": {
+              "anyOf": [
+                {
+                  "items": {
+                    "maxLength": 320,
+                    "minLength": 3,
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Attendees"
+            },
+            "calendar_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Calendar Id",
+              "type": "string"
+            },
+            "end": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "End"
+            },
+            "event_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Event Id",
+              "type": "string"
+            },
+            "location": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Location"
+            },
+            "operation": {
+              "const": "calendar.update",
+              "title": "Operation",
+              "type": "string"
+            },
+            "reminder_minutes": {
+              "anyOf": [
+                {
+                  "maximum": 40320,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reminder Minutes"
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Start"
+            },
+            "subject": {
+              "anyOf": [
+                {
+                  "maxLength": 998,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Subject"
+            }
+          },
+          "required": [
+            "operation",
+            "calendar_id",
+            "event_id"
+          ],
+          "title": "CalendarUpdate",
+          "type": "object"
+        },
+        "MailCreate": {
+          "additionalProperties": false,
+          "properties": {
+            "bcc": {
+              "default": [],
+              "items": {
+                "maxLength": 320,
+                "minLength": 3,
+                "type": "string"
+              },
+              "maxItems": 100,
+              "title": "Bcc",
+              "type": "array"
+            },
+            "body_text": {
+              "maxLength": 100000,
+              "title": "Body Text",
+              "type": "string"
+            },
+            "cc": {
+              "default": [],
+              "items": {
+                "maxLength": 320,
+                "minLength": 3,
+                "type": "string"
+              },
+              "maxItems": 100,
+              "title": "Cc",
+              "type": "array"
+            },
+            "operation": {
+              "const": "mail.create_draft",
+              "title": "Operation",
+              "type": "string"
+            },
+            "subject": {
+              "maxLength": 998,
+              "title": "Subject",
+              "type": "string"
+            },
+            "to": {
+              "default": [],
+              "items": {
+                "maxLength": 320,
+                "minLength": 3,
+                "type": "string"
+              },
+              "maxItems": 100,
+              "title": "To",
+              "type": "array"
+            }
+          },
+          "required": [
+            "operation",
+            "subject",
+            "body_text"
+          ],
+          "title": "MailCreate",
+          "type": "object"
+        },
+        "MailReply": {
+          "additionalProperties": false,
+          "properties": {
+            "body_text": {
+              "maxLength": 100000,
+              "title": "Body Text",
+              "type": "string"
+            },
+            "message_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Message Id",
+              "type": "string"
+            },
+            "operation": {
+              "const": "mail.reply_draft",
+              "title": "Operation",
+              "type": "string"
+            },
+            "reply_all": {
+              "default": false,
+              "title": "Reply All",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "operation",
+            "message_id",
+            "body_text"
+          ],
+          "title": "MailReply",
+          "type": "object"
+        },
+        "MailUpdate": {
+          "additionalProperties": false,
+          "properties": {
+            "bcc": {
+              "anyOf": [
+                {
+                  "items": {
+                    "maxLength": 320,
+                    "minLength": 3,
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Bcc"
+            },
+            "body_text": {
+              "anyOf": [
+                {
+                  "maxLength": 100000,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Body Text"
+            },
+            "cc": {
+              "anyOf": [
+                {
+                  "items": {
+                    "maxLength": 320,
+                    "minLength": 3,
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cc"
+            },
+            "message_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Message Id",
+              "type": "string"
+            },
+            "operation": {
+              "const": "mail.update_draft",
+              "title": "Operation",
+              "type": "string"
+            },
+            "subject": {
+              "anyOf": [
+                {
+                  "maxLength": 998,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Subject"
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "items": {
+                    "maxLength": 320,
+                    "minLength": 3,
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "To"
+            }
+          },
+          "required": [
+            "operation",
+            "message_id"
+          ],
+          "title": "MailUpdate",
+          "type": "object"
+        },
+        "TodoCreate": {
+          "additionalProperties": false,
+          "properties": {
+            "body_text": {
+              "default": "",
+              "maxLength": 100000,
+              "title": "Body Text",
+              "type": "string"
+            },
+            "due_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Due At"
+            },
+            "importance": {
+              "default": "normal",
+              "enum": [
+                "low",
+                "normal",
+                "high"
+              ],
+              "title": "Importance",
+              "type": "string"
+            },
+            "list_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "List Id",
+              "type": "string"
+            },
+            "operation": {
+              "const": "todo.create",
+              "title": "Operation",
+              "type": "string"
+            },
+            "reminder_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reminder At"
+            },
+            "title": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "list_id",
+            "title"
+          ],
+          "title": "TodoCreate",
+          "type": "object"
+        },
+        "TodoUpdate": {
+          "additionalProperties": false,
+          "properties": {
+            "body_text": {
+              "anyOf": [
+                {
+                  "maxLength": 100000,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Body Text"
+            },
+            "due_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Due At"
+            },
+            "importance": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "low",
+                    "normal",
+                    "high"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Importance"
+            },
+            "list_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "List Id",
+              "type": "string"
+            },
+            "operation": {
+              "const": "todo.update",
+              "title": "Operation",
+              "type": "string"
+            },
+            "reminder_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reminder At"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "notStarted",
+                    "completed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Status"
+            },
+            "task_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Task Id",
+              "type": "string"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "maxLength": 1000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Title"
+            }
+          },
+          "required": [
+            "operation",
+            "list_id",
+            "task_id"
+          ],
+          "title": "TodoUpdate",
+          "type": "object"
+        },
+        "Upload": {
+          "additionalProperties": false,
+          "properties": {
+            "destination_alias": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Destination Alias",
+              "type": "string"
+            },
+            "filename": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            },
+            "operation": {
+              "const": "sharepoint.upload_new",
+              "title": "Operation",
+              "type": "string"
+            },
+            "source_path": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Source Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "destination_alias",
+            "source_path",
+            "filename"
+          ],
+          "title": "Upload",
+          "type": "object"
+        }
+      },
+      "discriminator": {
+        "mapping": {
+          "calendar.cancel": "#/$defs/CalendarCancel",
+          "calendar.create": "#/$defs/CalendarCreate",
+          "calendar.update": "#/$defs/CalendarUpdate",
+          "mail.attach_file": "#/$defs/Attach",
+          "mail.create_draft": "#/$defs/MailCreate",
+          "mail.reply_draft": "#/$defs/MailReply",
+          "mail.update_draft": "#/$defs/MailUpdate",
+          "sharepoint.upload_new": "#/$defs/Upload",
+          "todo.create": "#/$defs/TodoCreate",
+          "todo.update": "#/$defs/TodoUpdate"
+        },
+        "propertyName": "operation"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/MailCreate"
+        },
+        {
+          "$ref": "#/$defs/MailReply"
+        },
+        {
+          "$ref": "#/$defs/MailUpdate"
+        },
+        {
+          "$ref": "#/$defs/Attach"
+        },
+        {
+          "$ref": "#/$defs/CalendarCreate"
+        },
+        {
+          "$ref": "#/$defs/CalendarUpdate"
+        },
+        {
+          "$ref": "#/$defs/CalendarCancel"
+        },
+        {
+          "$ref": "#/$defs/Upload"
+        },
+        {
+          "$ref": "#/$defs/TodoCreate"
+        },
+        {
+          "$ref": "#/$defs/TodoUpdate"
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hermes_m365_sharepoint": {
+    "description": "Permission-trimmed SharePoint document-library discovery, indexed search and downloads to approved artifact root.",
+    "name": "hermes_m365_sharepoint",
+    "parameters": {
+      "$defs": {
+        "SharepointChildren": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "children",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "drive_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Drive Id",
+              "type": "string"
+            },
+            "folder_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Folder Id",
+              "type": "string"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "action",
+            "drive_id",
+            "folder_id"
+          ],
+          "title": "SharepointChildren",
+          "type": "object"
+        },
+        "SharepointDownload": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "download",
+              "title": "Action",
+              "type": "string"
+            },
+            "drive_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Drive Id",
+              "type": "string"
+            },
+            "item_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Item Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "drive_id",
+            "item_id"
+          ],
+          "title": "SharepointDownload",
+          "type": "object"
+        },
+        "SharepointDrives": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "drives",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "site_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Site Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "site_id"
+          ],
+          "title": "SharepointDrives",
+          "type": "object"
+        },
+        "SharepointGet": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "get",
+              "title": "Action",
+              "type": "string"
+            },
+            "drive_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Drive Id",
+              "type": "string"
+            },
+            "item_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Item Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "drive_id",
+            "item_id"
+          ],
+          "title": "SharepointGet",
+          "type": "object"
+        },
+        "SharepointSearch": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "search",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "query": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "query"
+          ],
+          "title": "SharepointSearch",
+          "type": "object"
+        },
+        "SharepointSites": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "sites",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "query": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "query"
+          ],
+          "title": "SharepointSites",
+          "type": "object"
+        }
+      },
+      "discriminator": {
+        "mapping": {
+          "children": "#/$defs/SharepointChildren",
+          "download": "#/$defs/SharepointDownload",
+          "drives": "#/$defs/SharepointDrives",
+          "get": "#/$defs/SharepointGet",
+          "search": "#/$defs/SharepointSearch",
+          "sites": "#/$defs/SharepointSites"
+        },
+        "propertyName": "action"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SharepointSites"
+        },
+        {
+          "$ref": "#/$defs/SharepointDrives"
+        },
+        {
+          "$ref": "#/$defs/SharepointChildren"
+        },
+        {
+          "$ref": "#/$defs/SharepointSearch"
+        },
+        {
+          "$ref": "#/$defs/SharepointGet"
+        },
+        {
+          "$ref": "#/$defs/SharepointDownload"
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hermes_m365_status": {
+    "description": "Offline configuration and capability status; never returns tokens.",
+    "name": "hermes_m365_status",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    }
+  },
+  "hermes_m365_teams": {
+    "description": "Read-only joined teams, channels, chats, root messages, replies and indexed search. Never post or send.",
+    "name": "hermes_m365_teams",
+    "parameters": {
+      "$defs": {
+        "Channel": {
+          "additionalProperties": false,
+          "properties": {
+            "channel_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Channel Id",
+              "type": "string"
+            },
+            "kind": {
+              "const": "channel",
+              "title": "Kind",
+              "type": "string"
+            },
+            "team_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Team Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "team_id",
+            "channel_id"
+          ],
+          "title": "Channel",
+          "type": "object"
+        },
+        "Chat": {
+          "additionalProperties": false,
+          "properties": {
+            "chat_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Chat Id",
+              "type": "string"
+            },
+            "kind": {
+              "const": "chat",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "chat_id"
+          ],
+          "title": "Chat",
+          "type": "object"
+        },
+        "TeamsChannels": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "channels",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "team_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Team Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "team_id"
+          ],
+          "title": "TeamsChannels",
+          "type": "object"
+        },
+        "TeamsChats": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "chats",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "title": "TeamsChats",
+          "type": "object"
+        },
+        "TeamsGet": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "get",
+              "title": "Action",
+              "type": "string"
+            },
+            "message_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Message Id",
+              "type": "string"
+            },
+            "target": {
+              "discriminator": {
+                "mapping": {
+                  "channel": "#/$defs/Channel",
+                  "chat": "#/$defs/Chat"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Chat"
+                },
+                {
+                  "$ref": "#/$defs/Channel"
+                }
+              ],
+              "title": "Target"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "message_id"
+          ],
+          "title": "TeamsGet",
+          "type": "object"
+        },
+        "TeamsMessages": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "messages",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "target": {
+              "discriminator": {
+                "mapping": {
+                  "channel": "#/$defs/Channel",
+                  "chat": "#/$defs/Chat"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Chat"
+                },
+                {
+                  "$ref": "#/$defs/Channel"
+                }
+              ],
+              "title": "Target"
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
+          "title": "TeamsMessages",
+          "type": "object"
+        },
+        "TeamsReplies": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "replies",
+              "title": "Action",
+              "type": "string"
+            },
+            "channel_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Channel Id",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "message_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Message Id",
+              "type": "string"
+            },
+            "team_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Team Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "team_id",
+            "channel_id",
+            "message_id"
+          ],
+          "title": "TeamsReplies",
+          "type": "object"
+        },
+        "TeamsSearch": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "search",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "query": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "query"
+          ],
+          "title": "TeamsSearch",
+          "type": "object"
+        },
+        "TeamsTeams": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "teams",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "title": "TeamsTeams",
+          "type": "object"
+        }
+      },
+      "discriminator": {
+        "mapping": {
+          "channels": "#/$defs/TeamsChannels",
+          "chats": "#/$defs/TeamsChats",
+          "get": "#/$defs/TeamsGet",
+          "messages": "#/$defs/TeamsMessages",
+          "replies": "#/$defs/TeamsReplies",
+          "search": "#/$defs/TeamsSearch",
+          "teams": "#/$defs/TeamsTeams"
+        },
+        "propertyName": "action"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TeamsTeams"
+        },
+        {
+          "$ref": "#/$defs/TeamsChannels"
+        },
+        {
+          "$ref": "#/$defs/TeamsChats"
+        },
+        {
+          "$ref": "#/$defs/TeamsMessages"
+        },
+        {
+          "$ref": "#/$defs/TeamsReplies"
+        },
+        {
+          "$ref": "#/$defs/TeamsGet"
+        },
+        {
+          "$ref": "#/$defs/TeamsSearch"
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hermes_m365_todo": {
+    "description": "Read/search own nonshared lists and tasks. No list creation/deletion or shared access.",
+    "name": "hermes_m365_todo",
+    "parameters": {
+      "$defs": {
+        "TodoGet": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "get",
+              "title": "Action",
+              "type": "string"
+            },
+            "list_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "List Id",
+              "type": "string"
+            },
+            "task_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "Task Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "list_id",
+            "task_id"
+          ],
+          "title": "TodoGet",
+          "type": "object"
+        },
+        "TodoLists": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "lists",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "title": "TodoLists",
+          "type": "object"
+        },
+        "TodoSearch": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "search",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "list_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "List Id",
+              "type": "string"
+            },
+            "query": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "list_id",
+            "query"
+          ],
+          "title": "TodoSearch",
+          "type": "object"
+        },
+        "TodoTasks": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "tasks",
+              "title": "Action",
+              "type": "string"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "list_id": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "title": "List Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "list_id"
+          ],
+          "title": "TodoTasks",
+          "type": "object"
+        }
+      },
+      "discriminator": {
+        "mapping": {
+          "get": "#/$defs/TodoGet",
+          "lists": "#/$defs/TodoLists",
+          "search": "#/$defs/TodoSearch",
+          "tasks": "#/$defs/TodoTasks"
+        },
+        "propertyName": "action"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TodoLists"
+        },
+        {
+          "$ref": "#/$defs/TodoTasks"
+        },
+        {
+          "$ref": "#/$defs/TodoGet"
+        },
+        {
+          "$ref": "#/$defs/TodoSearch"
+        }
+      ],
+      "type": "object"
+    }
+  }
+}

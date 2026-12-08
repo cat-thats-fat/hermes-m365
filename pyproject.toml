@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+[project]
+name = "hermes-m365"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["httpx==0.28.1", "msal==1.39.0", "msal-extensions==1.3.1", "pydantic==2.13.4", "cryptography==50.0.1"]
+[project.optional-dependencies]
+mcp = ["mcp==2.3.0"]
+[project.scripts]
+hermes-m365 = "hermes_m365.cli:main"
+hermes-m365-mcp = "hermes_m365.mcp_server:main"
+[project.entry-points."hermes_agent.plugins"]
+hermes-m365 = "hermes_m365.plugin:register"
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-socket>=0.7,<1", "ruff>=0.9,<1", "mypy>=1.14,<2", "PyYAML>=6,<7", "types-PyYAML>=6,<7", "build>=1,<2", "mcp==2.3.0"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/hermes_m365"]
+[tool.pytest.ini_options]
+addopts = "--disable-socket"
+testpaths = ["tests"]
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+[tool.mypy]
+python_version = "3.11"
+strict = true
+[[tool.mypy.overrides]]
+module = ["msal", "msal.*", "msal_extensions", "msal_extensions.*", "hermes_constants", "plugins.plugin_storage"]
+ignore_missing_imports = true
+[tool.uv]
+exclude-newer = "3 days"

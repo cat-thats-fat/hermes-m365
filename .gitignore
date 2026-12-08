@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+ops/acceptance.local.json
+ops/live-evidence/
+artifacts/
+# Internal infrastructure PR draft; local only.
+ops/azure-pr-draft.md
