@@ -29,7 +29,7 @@ from .settings import Settings
 
 SERVER_NAME = "hermes-m365"
 PREFIX = "hermes_m365_"
-# Hosts namespace MCP tools by server (Hermes: mcp_hermes_m365_<tool>), so names stay short.
+# Hosts namespace MCP tools by server (Hermes: mcp__hermes_m365__<tool>), so names stay short.
 TOOLS = ("status", "mail", "calendar", "sharepoint", "teams", "todo")
 # Mail and SharePoint include download actions that write a local artifact file.
 WRITES_LOCAL_FILES = frozenset({"mail", "sharepoint"})

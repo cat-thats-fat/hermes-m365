@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:01:29.863031+00:00",
+  "generated_at": "2026-12-08T19:17:04.705456+00:00",
   "microsoft_or_oauth_calls": "NOT PERFORMED",
   "production_writes": "DISABLED; Desktop human callback unsupported/unproven",
   "environment": "project uv venv, ambient PYTHONPATH/PYTHONHOME removed; module-origin/version assertion in pytest",
@@ -14,8 +14,8 @@
         "--disable-socket"
       ],
       "returncode": 0,
-      "seconds": 3.205,
-      "stdout": "........................................................................ [ 31%]\n........................................................................ [ 63%]\n........................................................................ [ 95%]\n...........                                                              [100%]\n227 passed in 1.96s\n",
+      "seconds": 1.661,
+      "stdout": "........................................................................ [ 31%]\n........................................................................ [ 63%]\n........................................................................ [ 95%]\n...........                                                              [100%]\n227 passed in 1.19s\n",
       "stderr": ""
     },
     {
@@ -28,7 +28,7 @@
         "."
       ],
       "returncode": 0,
-      "seconds": 0.277,
+      "seconds": 0.061,
       "stdout": "All checks passed!\n",
       "stderr": ""
     },
@@ -41,7 +41,7 @@
         "src/hermes_m365"
       ],
       "returncode": 0,
-      "seconds": 1.301,
+      "seconds": 0.416,
       "stdout": "Success: no issues found in 27 source files\n",
       "stderr": ""
     },
@@ -54,7 +54,7 @@
         "scripts/check_manifest.py"
       ],
       "returncode": 0,
-      "seconds": 0.181,
+      "seconds": 0.139,
       "stdout": "",
       "stderr": ""
     },
@@ -67,7 +67,7 @@
         "scripts/contract_sources.py"
       ],
       "returncode": 0,
-      "seconds": 0.076,
+      "seconds": 0.072,
       "stdout": "PASS: 35 finite operations have endpoint/scopes/source/verification contracts. Tenant verification: NOT PERFORMED.\n",
       "stderr": ""
     },
@@ -77,7 +77,7 @@
         "build"
       ],
       "returncode": 0,
-      "seconds": 0.378,
+      "seconds": 0.591,
       "stdout": "",
       "stderr": "Building source distribution...\nBuilding wheel from source distribution...\nSuccessfully built dist/hermes_m365-0.1.0.tar.gz\nSuccessfully built dist/hermes_m365-0.1.0-py3-none-any.whl\n"
     },
@@ -90,7 +90,7 @@
         "scripts/package_plugin.py"
       ],
       "returncode": 0,
-      "seconds": 0.12,
+      "seconds": 0.122,
       "stdout": "~/work/hermes-m365/dist/hermes-m365-native-0.1.0\n",
       "stderr": ""
     },
@@ -103,9 +103,9 @@
         "scripts/verify_wheel.py"
       ],
       "returncode": 0,
-      "seconds": 0.861,
+      "seconds": 0.765,
       "stdout": "PASS: installed wheel outside worktree; 8 native tools; offline status/read refusal/host write gate; no home created.\n",
-      "stderr": "Using CPython 3.14.7 interpreter at: .venv/bin/python\nCreating virtual environment at: <tmp>/hermes-m365-wheel-anlt5tc2/venv\nActivate with: source <tmp>/hermes-m365-wheel-anlt5tc2/venv/bin/activate\nInstalled 20 packages in 9ms\n + annotated-types==0.8.0\n + anyio==4.15.1\n + certifi==2026.10.18\n + cffi==2.1.1\n + charset-normalizer==3.5.2\n + cryptography==50.0.1\n + h11==0.16.0\n + httpcore==1.0.9\n + httpx==0.28.1\n + idna==3.20\n + msal==1.39.0\n + msal-extensions==1.3.1\n + pycparser==3.11\n + pydantic==2.13.4\n + pydantic-core==2.46.4\n + pyjwt==2.15.1\n + requests==2.34.2\n + typing-extensions==4.16.0\n + typing-inspection==0.4.4\n + urllib3==2.8.0\nUsing Python 3.14.7 environment at: <tmp>/hermes-m365-wheel-anlt5tc2/venv\nResolved 1 package in 1ms\nPrepared 1 package in 3ms\nInstalled 1 package in 1ms\n + hermes-m365==0.1.0 (from file://~/work/hermes-m365/dist/hermes_m365-0.1.0-py3-none-any.whl)\nUsing Python 3.14.7 environment at: <tmp>/hermes-m365-wheel-anlt5tc2/venv\nChecked 21 packages in 0.39ms\nAll installed packages are compatible\n"
+      "stderr": "Using CPython 3.14.7 interpreter at: .venv/bin/python\nCreating virtual environment at: <tmp>/hermes-m365-wheel-t9shiajs/venv\nActivate with: source <tmp>/hermes-m365-wheel-t9shiajs/venv/bin/activate\nInstalled 20 packages in 10ms\n + annotated-types==0.8.0\n + anyio==4.15.1\n + certifi==2026.10.18\n + cffi==2.1.1\n + charset-normalizer==3.5.2\n + cryptography==50.0.1\n + h11==0.16.0\n + httpcore==1.0.9\n + httpx==0.28.1\n + idna==3.20\n + msal==1.39.0\n + msal-extensions==1.3.1\n + pycparser==3.11\n + pydantic==2.13.4\n + pydantic-core==2.46.4\n + pyjwt==2.15.1\n + requests==2.34.2\n + typing-extensions==4.16.0\n + typing-inspection==0.4.4\n + urllib3==2.8.0\nUsing Python 3.14.7 environment at: <tmp>/hermes-m365-wheel-t9shiajs/venv\nResolved 1 package in 2ms\nPrepared 1 package in 4ms\nInstalled 1 package in 2ms\n + hermes-m365==0.1.0 (from file://~/work/hermes-m365/dist/hermes_m365-0.1.0-py3-none-any.whl)\nUsing Python 3.14.7 environment at: <tmp>/hermes-m365-wheel-t9shiajs/venv\nChecked 21 packages in 0.42ms\nAll installed packages are compatible\n"
     },
     {
       "command": [
@@ -116,7 +116,7 @@
         "scripts/check_clean_artifacts.py"
       ],
       "returncode": 0,
-      "seconds": 0.091,
+      "seconds": 0.092,
       "stdout": "PASS: no credential files, real acceptance fixtures, databases or JWT-shaped tokens in deliverable files.\n",
       "stderr": ""
     },
@@ -138,7 +138,7 @@
         "~/.hermes/hermes-agent"
       ],
       "returncode": 0,
-      "seconds": 0.375,
+      "seconds": 0.427,
       "stdout": "Manager: (scope_key: 'Optional[str]' = None, owner_home: 'Optional[Path]' = None) -> 'None'\nManifest: (name: 'str', version: 'str' = '', description: 'str' = '', author: 'str' = '', requires_env: 'list[str | dict[str, Any]]' = <factory>, optional_env: 'list[str | dict[str, Any]]' = <factory>, provides_tools: 'list[str]' = <factory>, provides_hooks: 'list[str]' = <factory>, source: 'str' = '', path: 'Optional[str]' = None, kind: 'str' = 'standalone', key: 'str' = '', requires_hermes: 'str' = '', portable: 'bool' = False, data_namespace: 'str' = '', capabilities: 'list[str]' = <factory>, manifest_version: 'int' = 1, api_version: 'Optional[int]' = None, requires_plugins: 'list[dict[str, Any]]' = <factory>, python_dependencies: 'list[str]' = <factory>, config_schema: 'dict[str, Any]' = <factory>, license: 'str' = '', homepage: 'str' = '', tags: 'list[str]' = <factory>, emits: 'list[str]' = <factory>, listens: 'list[str]' = <factory>, provides_locales: 'list[str]' = <factory>, locale_metadata: 'dict[str, dict[str, Any]]' = <factory>, config_keys: 'list[str]' = <factory>) -> None\n{\"dispatch_result\": {\"error\": \"Clarify tool is not available in this execution context.\"}}\nPASS: real PluginContext -> registry -> clarify has no human callback; writes must remain disabled.\n",
       "stderr": ""
     },
@@ -162,7 +162,7 @@
         "doctor"
       ],
       "returncode": 0,
-      "seconds": 0.296,
+      "seconds": 0.264,
       "stdout": "Plugin Doctor: ~/work/hermes-m365/hermes_plugin\n  manifest: hermes-m365 0.1.0 (standalone)\n  OK: runtime discovery, manifest parsing, import, and registration passed\n  registrations: 8 tool(s), 0 hook(s)\n",
       "stderr": ""
     },
@@ -186,7 +186,7 @@
         "validate"
       ],
       "returncode": 0,
-      "seconds": 1.352,
+      "seconds": 1.161,
       "stdout": "{\n  \"ok\": true,\n  \"checks\": [\n    {\n      \"name\": \"manifest\",\n      \"ok\": true,\n      \"detail\": \"plugin.yaml parses\"\n    },\n    {\n      \"name\": \"manifest fields\",\n      \"ok\": true,\n      \"detail\": \"name, version, description present\"\n    },\n    {\n      \"name\": \"requires_hermes\",\n      \"ok\": true,\n      \"detail\": \"not declared\"\n    },\n    {\n      \"name\": \"config schema\",\n      \"ok\": true,\n      \"detail\": \"shape valid\"\n    },\n    {\n      \"name\": \"requires_env\",\n      \"ok\": true,\n      \"detail\": \"all entries UPPER_SNAKE\"\n    },\n    {\n      \"name\": \"oauth\",\n      \"ok\": true,\n      \"detail\": \"not declared\"\n    },\n    {\n      \"name\": \"loadable\",\n      \"ok\": true,\n      \"detail\": \"entry: __init__.py\"\n    },\n    {\n      \"name\": \"python dependencies\",\n      \"ok\": true,\n      \"detail\": \"1 requirements from manifest\"\n    },\n    {\n      \"name\": \"capability probe\",\n      \"ok\": true,\n      \"detail\": \"register() ran in isolation\"\n    },\n    {\n      \"name\": \"declared tools\",\n      \"ok\": true,\n      \"detail\": \"matches registrations\"\n    },\n    {\n      \"name\": \"declared hooks\",\n      \"ok\": true,\n      \"detail\": \"matches registrations\"\n    },\n    {\n      \"name\": \"declared middleware\",\n      \"ok\": true,\n      \"detail\": \"matches registrations\"\n    },\n    {\n      \"name\": \"built-in tool collisions\",\n      \"ok\": true,\n      \"detail\": \"no collisions\"\n    },\n    {\n      \"name\": \"security scan\",\n      \"ok\": true,\n      \"detail\": \"safe\"\n    },\n    {\n      \"name\": \"no core override\",\n      \"ok\": true,\n      \"detail\": \"no runtime rebinds of Hermes core\"\n    }\n  ],\n  \"warnings\": [],\n  \"isolation\": {\n    \"verdict\": \"host\",\n    \"host_ready\": true,\n    \"reasons\": [],\n    \"notes\": [],\n    \"ctx_methods\": []\n  }\n}\n",
       "stderr": ""
     },
@@ -210,7 +210,7 @@
         "doctor"
       ],
       "returncode": 0,
-      "seconds": 0.266,
+      "seconds": 0.264,
       "stdout": "Plugin Doctor: \n~/work/hermes-m365/dist/hermes-m365-native-0.1.0\n  manifest: hermes-m365 0.1.0 (standalone)\n  OK: runtime discovery, manifest parsing, import, and registration passed\n  registrations: 8 tool(s), 0 hook(s)\n",
       "stderr": ""
     },
@@ -234,23 +234,23 @@
         "validate"
       ],
       "returncode": 0,
-      "seconds": 1.3,
+      "seconds": 1.286,
       "stdout": "{\n  \"ok\": true,\n  \"checks\": [\n    {\n      \"name\": \"manifest\",\n      \"ok\": true,\n      \"detail\": \"plugin.yaml parses\"\n    },\n    {\n      \"name\": \"manifest fields\",\n      \"ok\": true,\n      \"detail\": \"name, version, description present\"\n    },\n    {\n      \"name\": \"requires_hermes\",\n      \"ok\": true,\n      \"detail\": \"not declared\"\n    },\n    {\n      \"name\": \"config schema\",\n      \"ok\": true,\n      \"detail\": \"shape valid\"\n    },\n    {\n      \"name\": \"requires_env\",\n      \"ok\": true,\n      \"detail\": \"all entries UPPER_SNAKE\"\n    },\n    {\n      \"name\": \"oauth\",\n      \"ok\": true,\n      \"detail\": \"not declared\"\n    },\n    {\n      \"name\": \"loadable\",\n      \"ok\": true,\n      \"detail\": \"entry: __init__.py\"\n    },\n    {\n      \"name\": \"python dependencies\",\n      \"ok\": true,\n      \"detail\": \"5 requirements from manifest\"\n    },\n    {\n      \"name\": \"capability probe\",\n      \"ok\": true,\n      \"detail\": \"register() ran in isolation\"\n    },\n    {\n      \"name\": \"declared tools\",\n      \"ok\": true,\n      \"detail\": \"matches registrations\"\n    },\n    {\n      \"name\": \"declared hooks\",\n      \"ok\": true,\n      \"detail\": \"matches registrations\"\n    },\n    {\n      \"name\": \"declared middleware\",\n      \"ok\": true,\n      \"detail\": \"matches registrations\"\n    },\n    {\n      \"name\": \"built-in tool collisions\",\n      \"ok\": true,\n      \"detail\": \"no collisions\"\n    },\n    {\n      \"name\": \"security scan\",\n      \"ok\": true,\n      \"detail\": \"safe\"\n    },\n    {\n      \"name\": \"no core override\",\n      \"ok\": true,\n      \"detail\": \"no runtime rebinds of Hermes core\"\n    }\n  ],\n  \"warnings\": [],\n  \"isolation\": {\n    \"verdict\": \"host\",\n    \"host_ready\": true,\n    \"reasons\": [],\n    \"notes\": [],\n    \"ctx_methods\": [\n      \"register_skill\",\n      \"register_tool\"\n    ]\n  }\n}\n",
       "stderr": ""
     }
   ],
   "artifacts": {
     "dist/hermes_m365-0.1.0-py3-none-any.whl": {
-      "bytes": 43892,
-      "sha256": "eefbdd8cf479de87846f02df61c72e6d6cc59afc0bd5f8f0fc3b53692b3bdb15"
+      "bytes": 43894,
+      "sha256": "7f7e9f49ed3cca5d16d3d87d76498f6a2afada8edacdc678bbf30bcf58007b00"
     },
     "dist/hermes-m365-native-0.1.0.zip": {
-      "bytes": 46899,
-      "sha256": "3e1e1f74301f128fa02372e4c374b3ea5b54f1f87ac3c45a2585794374f8b6ef"
+      "bytes": 46975,
+      "sha256": "f91e66a28150e3f845484ea53a604393b113b605c02b351ece8a95ef9cf717a8"
     },
     "dist/hermes_m365-0.1.0.tar.gz": {
-      "bytes": 170034,
-      "sha256": "2948f693d39048842e15594f93970511600b8573c142f91759e701653cd6a7fb"
+      "bytes": 170130,
+      "sha256": "4348c273cbf95398d7d314b5cc05ff83647a233497fc4dea51e131047a70ff60"
     },
     "dist/.gitignore": {
       "bytes": 1,

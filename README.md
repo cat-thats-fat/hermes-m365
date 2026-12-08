@@ -67,7 +67,7 @@ mcp_servers:
 
 Launch it with `python -I -m`, not the bare `hermes-m365-mcp` script: an inherited `PYTHONPATH` (the Nix one on this machine) shadows the pinned packages when the script is run directly, and `-I` ignores it. The venv records absolute paths, so re-run `uv sync --frozen` after moving or renaming this folder.
 
-Hermes registers the tools as `mcp_hermes_m365_status`, `mcp_hermes_m365_mail` and so on. Settings are re-read on every call. Sign-in stays a human step with the CLI below, using the same `--config` and `--profile`.
+Hermes registers each tool as `mcp__<server>__<tool>`, with every character outside letters, digits and underscores in the server name replaced by an underscore. With the server named `hermes-m365` as above, that gives `mcp__hermes_m365__status`, `mcp__hermes_m365__mail` and so on. Settings are re-read on every call. Sign-in stays a human step with the CLI below, using the same `--config` and `--profile`.
 
 ## Human CLI (not executed during build)
 
